@@ -32,6 +32,11 @@ void randomGame(char answer[]);
 void playerGame(char answer[]);
 
 int main(){
+    /* main
+       Establishes the game, setting up the version by choosing between single or multiplayer, and which difficulty to play on.
+       After generating the game, the information, including guess number, number of correct colors, and your guess, is displayed
+       After game is finished, gives option to replay, either running the game again, keeping the player counter the same, or exiting the program
+    */
     int players;
     int playertracker=0;
     int game=0;
@@ -138,6 +143,14 @@ int main(){
 }  
 
 int checkNumber(char a[size], char g[size]){
+    /* checkNumber
+        This function is in charge of checking the number of correct colors in your guess.
+        Parameters:
+            char a: the correct answer
+            char g: the guess
+        Returns:
+            correctNumber: the correct number of colors in the guess
+    */
     int correctNumber=0;
     int aColors[colorsInPlay];
     int gColors[colorsInPlay];
@@ -215,6 +228,14 @@ int checkNumber(char a[size], char g[size]){
 }
 
 int checkSpot(char a[size], char g[size]){
+    /* checkSpot
+        checks how many of the guessed colors are in the right spot.
+        Parameters:
+            char a: the correct answer
+            char g: the guess
+        Returns:
+            correctNumber: the correct number of colors in the right spot in the guess
+    */
     int correctSpot=0;
     for(int i=0;i<size;i++)
         if(a[i]==g[i])
@@ -222,6 +243,9 @@ int checkSpot(char a[size], char g[size]){
     return correctSpot;
 } 
 void results(int correctNumber, int correctSpot){
+    /* results
+        prints the number of correct colors and spaces, with some varying visual effects based on difficulty
+    */
     if(difficulty==1){
         switch (correctNumber){
             case 0:
@@ -342,6 +366,9 @@ void results(int correctNumber, int correctSpot){
     }
 }
 void printColors(char array[size]){
+    /* printColors
+        prints the colors, with the visual effects to change the colors
+    */
     for(int j=0;j<size;j++){
         if(j>0)
             printf(", ");
@@ -377,6 +404,9 @@ void printColors(char array[size]){
     printf("\n");
 }
 void printColorsInPlay(int difficulty){
+    /* printColorsInPlay
+        prints the colors in play dependent on the difficulty selected
+    */
     printf("Colors in play: ");
     if((difficulty==1)||(difficulty==2)||(difficulty==3)){
         printf("R: %sRed%s ",RED,RESET);
@@ -399,6 +429,9 @@ void printColorsInPlay(int difficulty){
     }
 }
 void randomGame(char answer[size]){
+    /* randomGame
+        generates a random game
+    */
     int random;
     for(int i=0;i<size;i++){
         random=rand()%colorsInPlay;
@@ -433,6 +466,9 @@ void randomGame(char answer[size]){
     }
 }
 void playerGame(char answer[size]){
+    /* playerGame
+        prompts player 1 to enter their sequence, then hides it behind a wall of newlines
+    */
     char tempAnswer[size];
     printf("Mastermind, enter your %d color sequence as '",size);
     for(int q=0;q<size;q++)
@@ -449,6 +485,10 @@ void playerGame(char answer[size]){
         printf("\n");
 }
 void validSequence(char temp[size]){
+    /* validSquence
+        takes the temporarily inputted guess, and checks for size, characters, and correct colors based on difficulty
+        prints an error if anything is out of place
+    */
     char check[30];
     int checkSize;
     int validInput;
@@ -472,11 +512,11 @@ void validSequence(char temp[size]){
                         validInput++;
                 }
                 else if(difficulty==2){
-                    if((check[j]!='R')&(check[j]!='O')&&(check[j]!='Y')&&(check[j]!='G')&&(check[j]!='B')&&(check[j]!='P'))
+                    if((check[j]!='R')&&(check[j]!='O')&&(check[j]!='Y')&&(check[j]!='G')&&(check[j]!='B')&&(check[j]!='P'))
                         validInput++;
                 }
                 else if(difficulty==3){
-                    if((check[j]!='R')&(check[j]!='O')&&(check[j]!='Y')&&(check[j]!='G')&&(check[j]!='B')&&(check[j]!='C')&&(check[j]!='P')&&(check[j]!='M'))
+                    if((check[j]!='R')&&(check[j]!='O')&&(check[j]!='Y')&&(check[j]!='G')&&(check[j]!='B')&&(check[j]!='C')&&(check[j]!='P')&&(check[j]!='M'))
                         validInput++;
                 }
             }
@@ -493,6 +533,9 @@ void validSequence(char temp[size]){
     }
 }
 int replay(){
+    /* replay
+        asks the user if they would like to replay, checking for a valid input, then either resets the game, or closes the program
+    */        
     int checkSize;
     char temp[30];
     char again;
